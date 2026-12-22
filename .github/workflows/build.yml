@@ -1,0 +1,54 @@
+name: build
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Get Dalamud dev files
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/stg/latest.zip -OutFile dalamud.zip
+          Expand-Archive dalamud.zip "$env:APPDATA\XIVLauncher\addon\Hooks\dev"
+      - run: dotnet test tests/GeoGuesser.Tests
+
+      - name: Build plugin
+        shell: pwsh
+        run: |
+          # Tags use the four-part Dalamud version (v1.2.3.0).
+          $version = "0.1.0.0"
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $version = $env:GITHUB_REF_NAME.TrimStart("v")
+            if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw "Tag must be a four-part version like v1.2.3.0, got $env:GITHUB_REF_NAME" }
+          }
+          dotnet build src/GeoGuesser -c Release -p:Version=$version
+
+      - name: Find plugin package
+        id: pkg
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem src/GeoGuesser/bin -Recurse -Filter latest.zip | Select-Object -First 1
+          if (-not $zip) { throw "latest.zip was not produced by the Release build" }
+          "path=$($zip.FullName)" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeoGuesser-plugin
+          path: ${{ steps.pkg.outputs.path }}
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.pkg.outputs.path }}
+          generate_release_notes: true
