@@ -1,0 +1,14 @@
+[
+    {
+        "Author": "Lenart Baator",
+        "Name": "GeoGuesser",
+        "InternalName": "GeoGuesser",
+        "AssemblyVersion": "0.1.0.0",
+        "Description": "Tool for running FFXIV geoguesser events.",
+        "Punchline": "Run FFXIV geoguesser events from one window.",
+        "RepoUrl": "https://github.com/lenartbaator/ffxiv-geoguesser",
+        "DalamudApiLevel": 15,
+        "DownloadLinkInstall": "https://github.com/lenartbaator/ffxiv-geoguesser/releases/latest/download/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/lenartbaator/ffxiv-geoguesser/releases/latest/download/latest.zip"
+    }
+]

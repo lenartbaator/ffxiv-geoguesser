@@ -1,0 +1,15 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Description>Tool for running FFXIV geoguesser events.</Description>
+    <PackageProjectUrl>https://github.com/lenartbaator/ffxiv-geoguesser</PackageProjectUrl>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GeoGuesser.Core/GeoGuesser.Core.csproj" />
+  </ItemGroup>
+</Project>

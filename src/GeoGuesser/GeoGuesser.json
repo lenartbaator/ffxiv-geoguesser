@@ -1,0 +1,9 @@
+{
+  "Author": "Lenart Baator",
+  "Name": "GeoGuesser",
+  "InternalName": "GeoGuesser",
+  "Punchline": "Run FFXIV geoguesser events from one window.",
+  "Description": "Prepare events in advance, collect coordinate answers from tells, rank the first three correct players per round and announce scores.",
+  "Tags": ["event", "geoguesser", "host"],
+  "RepoUrl": "https://github.com/lenartbaator/ffxiv-geoguesser"
+}
